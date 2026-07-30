@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimsum Mentai — Pesan Sesukamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#241A12;
+    --charcoal-soft:#3A2C1E;
+    --cream:#FBF3E7;
+    --cream-dim:#F1E6D4;
+    --chili:#D0361E;
+    --chili-deep:#A82815;
+    --mentai:#F4A63D;
+    --mentai-deep:#E06A2C;
+    --nori:#3F6B44;
+    --gold:#F7C948;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Plus Jakarta Sans', sans-serif;
+    --font-accent:'Fredoka', sans-serif;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--cream); color:var(--charcoal); font-family:var(--font-body); }
+  img,svg{ display:block; max-width:100%; }
+  a{ text-decoration:none; color:inherit; }
+  button{ font-family:inherit; cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--mentai-deep); outline-offset:3px; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+
+  /* NAV */
+  .nav{ position:sticky; top:0; z-index:40; background:var(--charcoal); color:var(--cream); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-word{ font-family:var(--font-display); font-weight:700; letter-spacing:.03em; font-size:1.05rem; text-transform:uppercase; }
+  .brand-word span{ color:var(--mentai); }
+  .nav-cta{ background:var(--chili); color:var(--cream); font-family:var(--font-accent); font-weight:600; font-size:.85rem; padding:10px 18px; border-radius:999px; border:none; white-space:nowrap; transition:background .15s ease, transform .15s ease; }
+  .nav-cta:hover{ background:var(--chili-deep); transform:translateY(-1px); }
+
+  /* steam */
+  .steam{ fill:none; stroke:var(--charcoal-soft); stroke-width:6; stroke-linecap:round; opacity:0; }
+  @media (prefers-reduced-motion: no-preference){
+    .steam{ animation:steamRise 3.2s ease-in-out infinite; }
+    .steam.s2{ animation-delay:.9s; }
+    .steam.s3{ animation-delay:1.7s; }
+  }
+  @keyframes steamRise{
+    0%{ opacity:0; transform:translateY(6px); }
+    18%{ opacity:.5; }
+    55%{ opacity:.35; transform:translateY(-24px); }
+    100%{ opacity:0; transform:translateY(-46px); }
+  }
+
+  /* HERO */
+  .hero{ padding:48px 0 36px; }
+  .hero-inner{ display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; }
+  .badge{ display:inline-block; background:var(--gold); color:var(--charcoal); font-family:var(--font-accent); font-weight:600; font-size:.78rem; letter-spacing:.03em; padding:7px 15px; border-radius:999px; margin-bottom:16px; }
+  .hero h1{ font-family:var(--font-display); font-weight:700; font-size:clamp(1.8rem, 4vw, 2.7rem); line-height:1.1; margin:0 0 14px; text-transform:uppercase; }
+  .hero h1 .hl{ color:var(--chili); }
+  .hero p.sub{ font-size:.98rem; color:var(--charcoal-soft); line-height:1.55; max-width:440px; margin:0 0 20px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+  .chip{ background:var(--cream-dim); font-size:.8rem; font-weight:600; padding:7px 12px; border-radius:999px; }
+  .btn-primary{ background:var(--chili); color:var(--cream); font-family:var(--font-accent); font-weight:600; font-size:.95rem; padding:14px 26px; border-radius:999px; border:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 8px 20px -8px rgba(208,54,30,.6); transition:background .15s ease, transform .15s ease; }
+  .btn-primary:hover{ background:var(--chili-deep); transform:translateY(-2px); }
+
+  .hero-visual{ display:flex; justify-content:center; }
+  .hero-visual svg{ width:100%; max-width:260px; }
+
+  /* ORDER */
+  .order{ background:var(--cream-dim); padding:48px 0 56px; }
+  .section-eyebrow{ font-family:var(--font-accent); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--chili); margin-bottom:6px; }
+  .section-title{ font-family:var(--font-display); font-weight:700; font-size:clamp(1.35rem, 2.6vw, 1.85rem); margin:0 0 6px; text-transform:uppercase; }
+  .section-note{ font-size:.88rem; color:var(--charcoal-soft); margin:0 0 28px; max-width:520px; }
+
+  .order-card{ background:var(--cream); border-radius:22px; padding:32px; box-shadow:0 20px 50px -30px rgba(36,26,18,.35); }
+
+  .stepper{ display:flex; align-items:center; gap:18px; margin-bottom:8px; }
+  .step-btn{ width:44px; height:44px; border-radius:50%; border:2px solid var(--charcoal); background:var(--cream); font-size:1.25rem; font-weight:700; display:flex; align-items:center; justify-content:center; transition:background .15s ease, transform .15s ease; }
+  .step-btn:hover{ background:var(--mentai); transform:scale(1.05); }
+  .step-btn:active{ transform:scale(.96); }
+  .step-value{ font-family:var(--font-display); font-weight:700; font-size:1.7rem; min-width:70px; text-align:center; }
+  .step-unit{ font-size:.82rem; color:var(--charcoal-soft); }
+
+  .quick-picks{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 26px; }
+  .quick-pick{ border:1.5px solid var(--charcoal); background:transparent; font-size:.8rem; font-weight:600; padding:7px 14px; border-radius:999px; transition:background .15s ease, color .15s ease; }
+  .quick-pick:hover{ background:var(--charcoal); color:var(--cream); }
+
+  .breakdown{ border-top:2px dashed var(--cream-dim); padding-top:18px; margin-bottom:20px; }
+  .b-line{ display:flex; justify-content:space-between; gap:12px; font-size:.9rem; color:var(--charcoal-soft); margin-bottom:8px; }
+  .b-line.total{ font-family:var(--font-display); font-weight:700; font-size:1.35rem; color:var(--charcoal); border-top:1px solid var(--cream-dim); padding-top:12px; margin-top:6px; }
+  .promo-note{ font-size:.78rem; color:var(--nori); font-weight:600; margin-bottom:16px; }
+  .fine-print{ font-size:.74rem; color:var(--charcoal-soft); margin-top:14px; }
+
+  /* FOOTER */
+  .footer{ background:var(--charcoal); color:var(--cream); padding:36px 0; }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; }
+  .footer-contact{ display:flex; align-items:center; gap:10px; }
+  .footer-contact svg{ width:22px; height:22px; }
+  .footer-contact .num{ font-family:var(--font-display); font-weight:700; font-size:1rem; }
+  .footer-contact .lbl{ font-size:.72rem; color:var(--mentai); }
+
+  .float-wa{ position:fixed; bottom:20px; right:20px; z-index:50; width:56px; height:56px; border-radius:50%; background:var(--chili); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px -8px rgba(208,54,30,.7); }
+  .float-wa svg{ width:26px; height:26px; }
+
+  @media (max-width: 780px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; }
+    .order-card{ padding:24px 20px; }
+    .footer-inner{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand">
+      <span class="brand-word">Dimsum <span>Mentai</span></span>
+    </div>
+    <button class="nav-cta" id="navOrderBtn">Pesan via WhatsApp</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="badge">🔥 Promo Terbatas</span>
+      <h1>Pesan Porsi Berapa Pun, <span class="hl">Kelipatan 3 Tetap Promo</span></h1>
+      <p class="sub">Mau 2 porsi, 5 porsi, atau 20 porsi — bebas. Setiap kelipatan 3 porsi otomatis kena harga promo Rp25.000, sisanya dihitung harga reguler.</p>
+      <div class="chips">
+        <span class="chip">Saus mentai gurih pedas</span>
+        <span class="chip">Dikukus fresh</span>
+        <span class="chip">Dijamin enak</span>
+      </div>
+      <a class="btn-primary" href="#pesan">Atur Pesananmu ↓</a>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 300 260">
+        <defs>
+          <linearGradient id="sauceGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--mentai)"/>
+            <stop offset="100%" stop-color="var(--mentai-deep)"/>
+          </linearGradient>
+          <symbol id="dumpling" viewBox="0 0 100 90">
+            <path d="M10,55 Q10,20 50,15 Q90,20 90,55 Q90,72 50,75 Q10,72 10,55 Z" fill="var(--cream)" stroke="var(--charcoal)" stroke-width="2.5"/>
+            <path d="M18,30 Q26,18 34,29" fill="none" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34,26 Q42,15 50,25" fill="none" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50,24 Q58,14 66,25" fill="none" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M66,27 Q74,17 82,30" fill="none" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20,45 Q35,30 50,42 Q65,30 82,46 Q78,66 50,68 Q22,66 20,45 Z" fill="url(#sauceGrad)"/>
+            <ellipse cx="35" cy="50" rx="3" ry="1.6" fill="var(--nori)" transform="rotate(20 35 50)"/>
+            <ellipse cx="55" cy="46" rx="3" ry="1.6" fill="var(--nori)" transform="rotate(-15 55 46)"/>
+            <ellipse cx="65" cy="56" rx="3" ry="1.6" fill="var(--nori)" transform="rotate(40 65 56)"/>
+          </symbol>
+        </defs>
+        <ellipse cx="150" cy="205" rx="120" ry="34" fill="var(--cream-dim)" stroke="var(--charcoal)" stroke-width="3"/>
+        <g transform="translate(105,160) rotate(-8)"><use href="#dumpling" x="-50" y="-45" width="100" height="90"/></g>
+        <g transform="translate(195,158) rotate(7) scale(1.05)"><use href="#dumpling" x="-50" y="-45" width="100" height="90"/></g>
+        <g transform="translate(150,120) rotate(-3) scale(1.1)"><use href="#dumpling" x="-50" y="-45" width="100" height="90"/></g>
+        <path class="steam s1" d="M130,90 C122,72 138,62 130,44"/>
+        <path class="steam s2" d="M150,82 C142,64 158,54 150,36"/>
+        <path class="steam s3" d="M170,90 C162,72 178,62 170,44"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="pesan">
+  <div class="wrap">
+    <div class="section-eyebrow">Atur pesananmu</div>
+    <h2 class="section-title">Pilih Jumlah Porsi</h2>
+    <p class="section-note">Pilih sesuai porsi yang kamu mau. Setiap kelipatan 3 porsi otomatis dapat harga promo Rp25.000, sisanya dihitung harga reguler per porsi.</p>
+
+    <div class="order-card">
+      <div class="stepper">
+        <button class="step-btn" id="stepMinus" aria-label="Kurangi porsi">−</button>
+        <div style="text-align:center;">
+          <div class="step-value" id="stepValue">3</div>
+          <div class="step-unit">porsi</div>
+        </div>
+        <button class="step-btn" id="stepPlus" aria-label="Tambah porsi">+</button>
+      </div>
+
+      <div class="quick-picks">
+        <button class="quick-pick" data-qty="3">3 porsi</button>
+        <button class="quick-pick" data-qty="6">6 porsi</button>
+        <button class="quick-pick" data-qty="9">9 porsi</button>
+        <button class="quick-pick" data-qty="12">12 porsi</button>
+      </div>
+
+      <div class="breakdown">
+        <div class="b-line" id="lineBundle"></div>
+        <div class="b-line" id="lineLeftover"></div>
+        <div class="b-line total">
+          <span>Total</span>
+          <span id="totalDisplay">Rp 25.000</span>
+        </div>
+      </div>
+      <div class="promo-note" id="promoNote"></div>
+
+      <a class="btn-primary" id="orderBtn" href="#" style="width:100%; justify-content:center;">Pesan via WhatsApp</a>
+      <div class="fine-print">Harga reguler di luar kelipatan promo: Rp10.000/porsi (contoh — sesuaikan dengan harga normal tokomu). Harga belum termasuk ongkir.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="brand-word">Dimsum <span>Mentai</span></span>
+    <a class="footer-contact" id="footerOrderBtn" href="#">
+      <svg viewBox="0 0 24 24" fill="var(--mentai)"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.8 1.9.8 2 .1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8 1-1.1.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.5.4 0 .2 0 .8-.2 1.5z"/></svg>
+      <span>
+        <span class="lbl">Order sekarang</span><br>
+        <span class="num">0858-1305-9965</span>
+      </span>
+    </a>
+  </div>
+</footer>
+
+<a class="float-wa" id="floatWaBtn" href="#" aria-label="Pesan via WhatsApp">
+  <svg viewBox="0 0 24 24" fill="var(--cream)"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.8 1.9.8 2 .1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1.2-.2.7-.8 1-1.1.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.5.4 0 .2 0 .8-.2 1.5z"/></svg>
+</a>
+
+<script>
+(function(){
+  var WA_NUMBER = "6285813059965";
+
+  // ---- pricing rules ----
+  var BUNDLE_SIZE = 3;          // tiap kelipatan 3 porsi
+  var BUNDLE_PRICE = 25000;     // harga promo per kelipatan
+  var NORMAL_PRICE = 10000;     // harga reguler per porsi sisa (ganti sesuai harga aslimu)
+
+  var MIN_QTY = 1, MAX_QTY = 60;
+  var qty = 3;
+
+  function formatRupiah(n){
+    return "Rp " + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  function computePrice(q){
+    var bundles = Math.floor(q / BUNDLE_SIZE);
+    var leftover = q % BUNDLE_SIZE;
+    return {
+      bundles: bundles,
+      leftover: leftover,
+      bundleTotal: bundles * BUNDLE_PRICE,
+      leftoverTotal: leftover * NORMAL_PRICE,
+      total: bundles * BUNDLE_PRICE + leftover * NORMAL_PRICE
+    };
+  }
+
+  function waLink(message){
+    return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(message);
+  }
+
+  function genericMessage(){
+    return "Halo! Saya mau tanya-tanya soal promo Dimsum Mentai, kelipatan 3 porsi Rp25.000.";
+  }
+
+  function orderMessage(q, price){
+    var detail = price.bundles + " x kelipatan promo (" + formatRupiah(price.bundleTotal) + ")";
+    if(price.leftover > 0){
+      detail += " + " + price.leftover + " porsi reguler (" + formatRupiah(price.leftoverTotal) + ")";
+    }
+    return "Halo! Saya mau pesan " + q + " porsi Dimsum Mentai. Rinciannya: " + detail + ". Total: " + formatRupiah(price.total) + ". Bisa dibantu proses pesanannya?";
+  }
+
+  function updateGenericLinks(){
+    var link = waLink(genericMessage());
+    ["navOrderBtn","footerOrderBtn","floatWaBtn"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.setAttribute("href", link); el.setAttribute("target","_blank"); el.setAttribute("rel","noopener"); }
+    });
+  }
+
+  function render(){
+    var price = computePrice(qty);
+    document.getElementById("stepValue").textContent = qty;
+
+    document.getElementById("lineBundle").innerHTML =
+      "<span>" + price.bundles + " x kelipatan promo (3 porsi)</span><span>" + formatRupiah(price.bundleTotal) + "</span>";
+
+    var leftoverLine = document.getElementById("lineLeftover");
+    if(price.leftover > 0){
+      leftoverLine.style.display = "flex";
+      leftoverLine.innerHTML =
+        "<span>" + price.leftover + " porsi reguler</span><span>" + formatRupiah(price.leftoverTotal) + "</span>";
+    } else {
+      leftoverLine.style.display = "none";
+    }
+
+    document.getElementById("totalDisplay").textContent = formatRupiah(price.total);
+
+    var note = document.getElementById("promoNote");
+    if(price.leftover > 0){
+      note.textContent = "Tambah " + (BUNDLE_SIZE - price.leftover) + " porsi lagi buat kena promo penuh di semua porsimu.";
+    } else {
+      note.textContent = "Semua porsimu kena harga promo penuh ✨";
+    }
+
+    var btn = document.getElementById("orderBtn");
+    btn.setAttribute("href", waLink(orderMessage(qty, price)));
+    btn.setAttribute("target","_blank");
+    btn.setAttribute("rel","noopener");
+    btn.textContent = "Pesan " + qty + " Porsi via WhatsApp";
+  }
+
+  document.getElementById("stepMinus").addEventListener("click", function(){
+    if(qty > MIN_QTY){ qty--; render(); }
+  });
+  document.getElementById("stepPlus").addEventListener("click", function(){
+    if(qty < MAX_QTY){ qty++; render(); }
+  });
+  document.querySelectorAll(".quick-pick").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      qty = parseInt(btn.getAttribute("data-qty"), 10);
+      render();
+    });
+  });
+
+  updateGenericLinks();
+  render();
+})();
+</script>
+</body>
+</html>
